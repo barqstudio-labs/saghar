@@ -1,0 +1,35 @@
+name: deploy
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch site bundle
+        run: |
+          set -e
+          curl -L --fail -o site.tar.gz "https://drive.usercontent.google.com/download?id=1g_I5_fsH7UJLmvg4dFL0VlU2x6elEZgn&export=download&confirm=t"
+          mkdir -p _site
+          tar -xzf site.tar.gz -C _site
+          ls -la _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
