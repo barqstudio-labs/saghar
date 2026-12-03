@@ -17,7 +17,7 @@ jobs:
       - name: Fetch site bundle
         run: |
           set -e
-          curl -L --fail -o site.tar.gz "https://drive.usercontent.google.com/download?id=1g_I5_fsH7UJLmvg4dFL0VlU2x6elEZgn&export=download&confirm=t"
+          curl -L --fail -o site.tar.gz "https://drive.usercontent.google.com/download?id=1zWcUF6Xb-ZJcLDeqQ_Tc9Ltn4QhoofQ1&export=download&confirm=t"
           mkdir -p _site
           tar -xzf site.tar.gz -C _site
           ls -la _site
