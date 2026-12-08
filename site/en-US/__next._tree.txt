@@ -1,0 +1,3 @@
+:HL["/saghar/_next/static/chunks/3tw9n5bo_tg_t.css","style"]
+:HL["/saghar/_next/static/chunks/3sxhaiwvjf5j_.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"lang","param":{"type":"d","key":"en-US","siblings":[]},"prefetchHints":4208,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"pE5cHnjtrT3hdOtITAn-X"}

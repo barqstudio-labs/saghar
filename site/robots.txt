@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://barqstudio-labs.github.io/sitemap.xml
