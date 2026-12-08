@@ -1,0 +1,23 @@
+{
+  "id": "/saghar/",
+  "name": "صغّر",
+  "short_name": "صغّر",
+  "description": "ضغط وتصغير وتبديل صيغة الصور بالجملة، جوّه المتصفح وعلى جهازك.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/saghar/ar-EG/",
+  "scope": "/saghar/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fbf9f6",
+  "theme_color": "#0f6b57",
+  "icons": [
+    {"src": "/saghar/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+    {"src": "/saghar/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable"}
+  ],
+  "categories": ["utilities", "photo"],
+  "shortcuts": [
+    {"name": "ضغط صور", "short_name": "ضغط", "url": "/saghar/ar-EG/"},
+    {"name": "English", "short_name": "EN", "url": "/saghar/en-US/"}
+  ]
+}
