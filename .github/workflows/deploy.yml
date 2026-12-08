@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 concurrency:
@@ -15,19 +15,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Import the published site once (the repo becomes the deploy source)
-        run: |
-          set -e
-          if [ -f site/index.html ]; then echo "site/ already in the repo"; exit 0; fi
-          curl -L --fail -o site.tar.gz "https://drive.usercontent.google.com/download?id=1GX1XHINa7tG5VT_z-yInFE6VQHq3yMVV&export=download&confirm=t"
-          mkdir -p site
-          tar -xzf site.tar.gz -C site
-          rm site.tar.gz
-          git config user.name "github-actions"
-          git config user.email "actions@users.noreply.github.com"
-          git add site
-          git commit -m "Import published site content; the repo is now the deploy source"
-          git push
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
