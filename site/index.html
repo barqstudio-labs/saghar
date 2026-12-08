@@ -13,8 +13,15 @@
   <meta http-equiv="refresh" content="0; url=/saghar/ar-EG/">
   <script>
     (function () {
-      var wantsEnglish = /^en\b/i.test(navigator.language || '');
-      var target = wantsEnglish ? '/saghar/en-US/' : '/saghar/ar-EG/';
+      var target;
+      try {
+        var saved = localStorage.getItem('Pic-Smaller-Locale');
+        if (saved === 'ar-EG' || saved === 'en-US') target = '/saghar/' + saved + '/';
+      } catch (e) {}
+      if (!target) {
+        var wantsEnglish = /^en\b/i.test(navigator.language || '');
+        target = wantsEnglish ? '/saghar/en-US/' : '/saghar/ar-EG/';
+      }
       if (location.pathname.replace(/\/$/, '') !== target.replace(/\/$/, '')) {
         location.replace(target + location.search + location.hash);
       }
