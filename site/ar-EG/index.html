@@ -3,9 +3,6 @@
   var OFFLINE_MSG = en
     ? "No internet. The image tools download their files on first use, so they need a connection right now."
     : "مفيش اتصال بالنت. معالجة الصور محتاجة النت في أول استخدام عشان تنزّل أدواتها.";
-  var STALL_MSG = en
-    ? "The connection dropped while processing. Reconnect and try again."
-    : "النت قطع وإحنا بنعالج. وصّل النت وجرّب تاني.";
 
   function show(msg) {
     var w = document.querySelector("[data-saghar-offline]");
@@ -45,39 +42,67 @@
     }, true);
   });
 
-  /* ٢) أوفلاين = الشريط فورًا، من غير انتظار أي دوسة */
-  function sync() { if (navigator.onLine === false) show(OFFLINE_MSG); }
+  /* ٢) الزرار الأساسي معطّل شكليًا أوفلاين، وبيرجع لما النت يرجع */
+  var START = /ابدأ|صغّر|معالجة|تحويل|اضغط|Compress|Start|Process|Reduce/i;
+  var touched = [];
+  function lockStart() {
+    if (navigator.onLine !== false || !document.body) return;
+    var buttons = document.querySelectorAll("button");
+    for (var i = 0; i < buttons.length; i++) {
+      var b = buttons[i];
+      var text = (b.textContent || "").trim();
+      if (!text || !START.test(text)) continue;
+      if (b.getAttribute("data-saghar-locked") === "1") continue;
+      b.setAttribute("data-saghar-locked", "1");
+      b.setAttribute("aria-disabled", "true");
+      b.disabled = true;
+      b.style.opacity = ".45";
+      b.style.cursor = "not-allowed";
+      touched.push(b);
+    }
+  }
+  function unlockStart() {
+    while (touched.length) {
+      var b = touched.pop();
+      b.removeAttribute("data-saghar-locked");
+      b.removeAttribute("aria-disabled");
+      b.disabled = false;
+      b.style.opacity = "";
+      b.style.cursor = "";
+    }
+  }
+
+  /* ٣) أوفلاين = الشريط فورًا، من غير انتظار أي دوسة */
+  function sync() {
+    if (navigator.onLine === false) {
+      show(OFFLINE_MSG);
+      lockStart();
+    } else {
+      unlockStart();
+    }
+  }
   window.addEventListener("offline", sync);
+  window.addEventListener("online", sync);
   if (document.readyState === "loading") window.addEventListener("DOMContentLoaded", sync);
   else sync();
 
-  /* ٣) لو النت قطع في النص: تقدّم واقف ١٠ ثواني أوفلاين ⇒ رسالة بدل السكوت */
-  var PROG = /[0-9٠-٩]+\s*\/\s*[0-9٠-٩]+/;
-  var lastText = "";
-  var lastAt = 0;
-  setInterval(function () {
-    if (navigator.onLine !== false || !document.body) return;
-    var m = document.body.innerText.match(PROG);
-    if (!m) { lastText = ""; lastAt = 0; return; }
-    if (m[0] !== lastText) { lastText = m[0]; lastAt = Date.now(); return; }
-    if (lastAt && Date.now() - lastAt >= 10000) show(STALL_MSG);
-  }, 2000);
-
-  /* ٤) القيد معروف في الصفحة نفسها، مش وعد مخفي */
+  /* ٤) القيد معروف في الصفحة نفسها، مش وعد مخفي. على body بره جذر React
+     لأن الهيدريشن بيمسح أي عنصر جوه الـfooter. */
   function note() {
     if (!document.body || document.querySelector("[data-saghar-note]")) return;
-    var host = document.querySelector("footer") || document.body;
     var p = document.createElement("p");
     p.setAttribute("data-saghar-note", "");
     p.dir = en ? "ltr" : "rtl";
-    p.style.cssText = "margin:10px 12px;font:400 12px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;opacity:.7;text-align:center";
+    p.style.cssText = "margin:16px 12px 24px;font:400 12px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;opacity:.7;text-align:center";
     p.textContent = en
       ? "Image processing needs a connection the first time, to download its tools. After that it works on your device."
       : "معالجة الصور محتاجة اتصال بالنت أول مرة عشان تنزّل أدواتها. بعد كده بتشتغل على جهازك.";
-    host.appendChild(p);
+    document.body.appendChild(p);
   }
   if (document.readyState === "loading") window.addEventListener("DOMContentLoaded", note);
   else note();
+  /* الهيدريشن ممكن يشيل السطر: نعيد إضافته مرة بعد ما يستقر */
+  setTimeout(function () { if (document.body && !document.querySelector("[data-saghar-note]")) note(); }, 2500);
 
   /* الشريط لسه بيتبعت من الـservice worker لو أصل فشل تحميله */
   if ("serviceWorker" in navigator) {
