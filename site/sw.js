@@ -1,6 +1,6 @@
 /* صغّر — service worker. Cache names carry the saghar- prefix so other apps on this origin are untouched. */
 const PREFIX = 'saghar-';
-const VERSION = 'v8';
+const VERSION = 'v9';
 const SHELL = PREFIX + 'shell-' + VERSION;
 const RUNTIME = PREFIX + 'runtime-' + VERSION;
 const SHELL_FILES = [
