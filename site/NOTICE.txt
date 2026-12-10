@@ -46,3 +46,4 @@
 ------
 الكود الأصلي: MIT (Copyright (c) 2024 Joye) — محفوظ في LICENSE.
 تعديلات هذه النسخة: MIT، Copyright (c) 2026 صغّر contributors.
+خط الواجهة: Readex Pro — SIL Open Font License 1.1 (انظر OFL-ReadexPro.txt).
