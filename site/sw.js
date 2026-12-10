@@ -1,6 +1,6 @@
 /* صغّر — service worker. Cache names carry the saghar- prefix so other apps on this origin are untouched. */
 const PREFIX = 'saghar-';
-const VERSION = 'v10';
+const VERSION = 'v11';
 const SHELL = PREFIX + 'shell-' + VERSION;
 const RUNTIME = PREFIX + 'runtime-' + VERSION;
 const LOCALES = ['/saghar/ar-EG/', '/saghar/en-US/'];
@@ -38,8 +38,11 @@ function notifyOffline() {
 async function put(cache, url) {
   try {
     const response = await fetch(new Request(url, { cache: 'reload' }));
-    if (response && response.ok) await cache.put(url, response);
-    return response;
+    if (!response || !response.ok) return null;
+    /* الكلون قبل cache.put: put بيقرا الجسم، وأي قراءة بعده بترجع فاضي. */
+    const copy = response.clone();
+    await cache.put(url, response);
+    return copy;
   } catch (e) {
     return null;
   }
@@ -69,7 +72,7 @@ async function precacheChunks(cache) {
     const response = await put(cache, url);
     if (!response || !url.endsWith('.js')) continue;
     let body = '';
-    try { body = await response.clone().text(); } catch (e) { continue; }
+    try { body = await response.text(); } catch (e) { continue; }
     for (const m of body.matchAll(/static\/chunks\/[A-Za-z0-9_.-]+\.(?:js|css)/g)) add('/saghar/_next/' + m[0]);
   }
 }
