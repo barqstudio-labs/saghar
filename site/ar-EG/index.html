@@ -104,6 +104,24 @@
   /* الهيدريشن ممكن يشيل السطر: نعيد إضافته مرة بعد ما يستقر */
   setTimeout(function () { if (document.body && !document.querySelector("[data-saghar-note]")) note(); }, 2500);
 
+
+  /* ٥) زر المقارنة المعطّل: عتامة + سبب مكتوب، بدل ما يبان زي الشغال */
+  function style() {
+    if (document.getElementById("saghar-preview-css")) return;
+    var css = document.createElement("style");
+    css.id = "saghar-preview-css";
+    css.textContent =
+      'button[class*="__preview"][disabled]{opacity:.35 !important;cursor:not-allowed !important;' +
+      'filter:grayscale(1) !important}' +
+      'article[class*="__resultItem"]:has(> button[class*="__preview"][disabled])::after{' +
+      'content:"' + (en ? "Comparison is available while the size stays as it is" : "المقارنة متاحة لما المقاس يفضل زي ما هو") + '";' +
+      'display:block;grid-column:1/-1;width:100%;margin-top:6px;text-align:center;' +
+      'font:400 11px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;opacity:.65}';
+    document.head.appendChild(css);
+  }
+  if (document.readyState === "loading") window.addEventListener("DOMContentLoaded", style);
+  else style();
+
   /* الشريط لسه بيتبعت من الـservice worker لو أصل فشل تحميله */
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.addEventListener("message", function (e) {
