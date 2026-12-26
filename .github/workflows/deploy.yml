@@ -63,6 +63,9 @@ jobs:
           /* a11y: eyebrow inside the dark privacy section only (contrast 2.90 -> 8.6) */
           section[class*="__privacy"] [class*="__eyebrow"] { color: #BDB6A6 !important; }
 
+          /* a11y: language switcher touch target (88x40 -> 44) */
+          div[class*="__language"] div[class*="__root"], div[class*="__language"] button { min-height: 44px !important; }
+
           """
           files = sorted(glob.glob('site/_next/static/chunks/*.css'))
           assert files, 'no css chunks found'
@@ -70,6 +73,21 @@ jobs:
               with open(f, 'a', encoding='utf-8') as fh:
                   fh.write(css)
           print('a11y css appended to', len(files), 'chunks')
+          PYEOF
+      - name: Root page defaults to Arabic (owner decision 26 Dec 2026)
+        run: |
+          python3 - <<'PYEOF'
+          p = 'site/index.html'
+          t = open(p, encoding='utf-8').read()
+          marker = 'data-root-locale-default'
+          if marker not in t:
+              tag = "<script " + marker + ">location.replace('/saghar/ar-EG/'+location.search+location.hash)</script>"
+              assert '<head>' in t, 'no head tag'
+              t = t.replace('<head>', '<head>' + tag, 1)
+              open(p, 'w', encoding='utf-8').write(t)
+              print('root locale default -> ar-EG')
+          else:
+              print('already patched')
           PYEOF
       - uses: actions/upload-pages-artifact@v3
         with:
