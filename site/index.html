@@ -33,6 +33,38 @@
     main { display: grid; place-items: center; height: 100%; text-align: center; padding: 24px; }
     a { color: #0f6b57; }
   </style>
+<style id="a11y-pass-2026-12">
+/* === a11y pass 2026-12-26: touch targets, focus ring, reduced motion === */
+footer a, footer button, footer summary,
+.footer a, .site-footer a, .app-footer a, .foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+button, [role="button"], select,
+input[type="button"], input[type="submit"], input[type="reset"] {
+  min-height: 44px;
+  min-width: 44px;
+}
+input[type="checkbox"], input[type="radio"] { width: 24px; height: 24px; }
+label:has(> input[type="checkbox"]), label:has(> input[type="radio"]) {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+}
+input[type="range"] { height: 44px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
 </head>
 <body>
   <main>
