@@ -59,6 +59,10 @@ jobs:
               scroll-behavior: auto !important;
             }
           }
+
+          /* a11y: eyebrow inside the dark privacy section only (contrast 2.90 -> 8.6) */
+          section[class*="__privacy"] [class*="__eyebrow"] { color: #BDB6A6 !important; }
+
           """
           files = sorted(glob.glob('site/_next/static/chunks/*.css'))
           assert files, 'no css chunks found'
