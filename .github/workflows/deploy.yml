@@ -80,12 +80,17 @@ jobs:
           p = 'site/index.html'
           t = open(p, encoding='utf-8').read()
           marker = 'data-root-locale-default'
+          comment = '<!-- التوجيه للعربية محقون من .github/workflows/deploy.yml (خطوة Root page defaults to Arabic) - لو الملف ده اتبنى من مصدر Next، انقل التوجيه للمصدر. -->'
+          tag = "<script " + marker + ">location.replace('/saghar/ar-EG/'+location.search+location.hash)</script>"
           if marker not in t:
-              tag = "<script " + marker + ">location.replace('/saghar/ar-EG/'+location.search+location.hash)</script>"
               assert '<head>' in t, 'no head tag'
-              t = t.replace('<head>', '<head>' + tag, 1)
+              t = t.replace('<head>', '<head>' + comment + tag, 1)
               open(p, 'w', encoding='utf-8').write(t)
-              print('root locale default -> ar-EG')
+              print('root locale default -> ar-EG (with note)')
+          elif 'التوجيه للعربية محقون' not in t:
+              t = t.replace('<script ' + marker + '>', comment + tag, 1)
+              open(p, 'w', encoding='utf-8').write(t)
+              print('note added next to existing redirect')
           else:
               print('already patched')
           PYEOF
