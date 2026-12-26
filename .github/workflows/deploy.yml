@@ -80,19 +80,17 @@ jobs:
           p = 'site/index.html'
           t = open(p, encoding='utf-8').read()
           marker = 'data-root-locale-default'
-          comment = '<!-- التوجيه للعربية محقون من .github/workflows/deploy.yml (خطوة Root page defaults to Arabic) - لو الملف ده اتبنى من مصدر Next، انقل التوجيه للمصدر. -->'
+          note = 'التوجيه للعربية محقون'
+          comment = '<!-- ' + note + ' من .github/workflows/deploy.yml (خطوة Root page defaults to Arabic) - لو الملف ده اتبنى من مصدر Next، انقل التوجيه للمصدر. -->'
           tag = "<script " + marker + ">location.replace('/saghar/ar-EG/'+location.search+location.hash)</script>"
-          if marker not in t:
-              assert '<head>' in t, 'no head tag'
-              t = t.replace('<head>', '<head>' + comment + tag, 1)
-              open(p, 'w', encoding='utf-8').write(t)
-              print('root locale default -> ar-EG (with note)')
-          elif 'التوجيه للعربية محقون' not in t:
-              t = t.replace('<script ' + marker + '>', comment + tag, 1)
-              open(p, 'w', encoding='utf-8').write(t)
-              print('note added next to existing redirect')
+          if marker in t:
+              print('redirect already present')
           else:
-              print('already patched')
+              assert '<head>' in t, 'no head tag'
+              inject = tag if note in t else comment + tag
+              t = t.replace('<head>', '<head>' + inject, 1)
+              open(p, 'w', encoding='utf-8').write(t)
+              print('root locale default -> ar-EG')
           PYEOF
       - uses: actions/upload-pages-artifact@v3
         with:
