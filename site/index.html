@@ -34,27 +34,36 @@
     a { color: #0f6b57; }
   </style>
 <style id="a11y-pass-2026-12">
-/* === a11y pass 2026-12-26: touch targets, focus ring, reduced motion === */
+/* === a11y pass 2026-12-26 v2: touch targets, focus ring, reduced motion === */
 footer a, footer button, footer summary,
-.footer a, .site-footer a, .app-footer a, .foot a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
+.footer a, .site-footer a, .app-footer a, .foot a, .credits a {
+  display: inline-flex !important;
+  align-items: center !important;
+  min-height: 44px !important;
 }
-button, [role="button"], select,
+button, [role="button"], select, summary,
 input[type="button"], input[type="submit"], input[type="reset"] {
-  min-height: 44px;
-  min-width: 44px;
+  min-height: 44px !important;
+  min-width: 44px !important;
 }
-input[type="checkbox"], input[type="radio"] { width: 24px; height: 24px; }
-label:has(> input[type="checkbox"]), label:has(> input[type="radio"]) {
-  display: inline-flex;
-  align-items: center;
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]) {
+  min-height: 44px !important;
+}
+input[type="checkbox"], input[type="radio"] {
+  width: 24px !important;
+  height: 24px !important;
+}
+label:has(input[type="checkbox"]), label:has(input[type="radio"]) {
+  min-height: 44px !important;
+  display: inline-flex !important;
+  align-items: center !important;
   gap: .5rem;
-  min-height: 44px;
 }
-input[type="range"] { height: 44px; }
-:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+input[type="range"] { height: 44px !important; }
+:focus-visible {
+  outline: 3px solid currentColor !important;
+  outline-offset: 2px !important;
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .001ms !important;
